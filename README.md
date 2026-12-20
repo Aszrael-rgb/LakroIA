@@ -1,4 +1,4 @@
-# Lakro (se pronuncia "Lacro")
+# Lakro
 
 Agente de IA que vive en tu PC: modelo local con **Ollama**, voz con **Whisper** (entrada) y **Piper** (salida), memoria tipo "cerebro" en Markdown compatible con Obsidian, y "manos" para trabajar con tus archivos y aplicaciones, siempre con confirmación para lo delicado. Interfaz web con un orbe de partículas estilo JARVIS.
 
