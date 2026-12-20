@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+ollama>=0.4
+httpx
+faster-whisper
+ddgs
+av==12.3.0
+piper-tts
+nvidia-cublas-cu12
+nvidia-cudnn-cu12==9.*
+psutil
+send2trash
+pycaw

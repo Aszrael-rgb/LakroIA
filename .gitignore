@@ -1,0 +1,21 @@
+# Entorno y caché
+.venv/
+__pycache__/
+*.pyc
+
+# Datos personales: la memoria de Lakro y su registro de acciones NO se publican
+brain/
+brain_respaldo_*/
+logs/
+
+# Voces de Piper (pesan ~60 MB cada una): se descargan con el README
+models/*.onnx
+models/*.onnx.json
+
+# Notas internas de desarrollo (contienen rutas y datos del equipo)
+HANDOFF.md
+
+# Varios
+.env
+*.log
+.claude/

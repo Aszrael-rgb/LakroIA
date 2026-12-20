@@ -1,0 +1,94 @@
+:root {
+  --cyan: #5fd8ff;
+  --cyan-dim: rgba(95, 216, 255, 0.35);
+  --bg: #02030a;
+  --text: #cfeeff;
+  --warn: #ffb35c;
+  --font: "Segoe UI", "Consolas", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--font); overflow: hidden; }
+
+#orb { position: fixed; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+
+.hud {
+  position: fixed; inset: 0; pointer-events: none;
+  display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(260px, 340px) 1fr minmax(0, 340px);
+  padding: 22px 28px; gap: 12px;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+.hud > * { pointer-events: auto; }
+
+/* Cabecera */
+header { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; }
+.brand { font-size: 20px; letter-spacing: 0.45em; color: var(--cyan); text-shadow: 0 0 14px var(--cyan-dim); display: flex; flex-direction: column; gap: 4px; }
+.brand .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); margin-right: 10px; vertical-align: middle; }
+.brand small { font-size: 10px; letter-spacing: 0.35em; opacity: 0.55; }
+.meta { font-size: 11px; letter-spacing: 0.18em; line-height: 1.9; opacity: 0.8; font-family: Consolas, monospace; }
+.meta b { color: var(--cyan); font-weight: 400; display: inline-block; width: 70px; opacity: 0.7; }
+#mLink.on, #mListen.on { color: #7dffb0; }
+#mListen { cursor: pointer; pointer-events: auto; border-bottom: 1px dotted var(--cyan-dim); }
+.clock { text-align: right; font-family: Consolas, monospace; color: var(--cyan); }
+.clock span { font-size: 26px; letter-spacing: 0.12em; text-shadow: 0 0 12px var(--cyan-dim); }
+.clock small { display: block; font-size: 10px; letter-spacing: 0.25em; opacity: 0.55; margin-top: 2px; text-transform: uppercase; }
+
+/* Registro */
+#log {
+  grid-row: 2; grid-column: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+  padding-right: 8px; align-self: stretch; min-height: 0;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 28px);
+  scrollbar-width: thin; scrollbar-color: var(--cyan-dim) transparent;
+}
+.msg { font-size: 13px; line-height: 1.45; padding: 8px 12px; border-left: 2px solid var(--cyan-dim); background: rgba(10, 25, 45, 0.55); backdrop-filter: blur(4px); animation: in 0.25s ease; }
+.msg.user { border-color: #ff7ab8; color: #ffd6e9; }
+.msg.assistant { border-color: var(--cyan); }
+.msg.system, .msg.tool { border-color: var(--warn); color: var(--warn); font-size: 11px; letter-spacing: 0.06em; font-family: Consolas, monospace; }
+.msg.memory { border-color: #b08cff; color: #c9b4ff; font-size: 11px; letter-spacing: 0.04em; font-family: Consolas, monospace; background: rgba(30, 14, 60, 0.45); }
+.msg.error { border-color: #ff5c5c; color: #ff9c9c; font-size: 12px; }
+@keyframes in { from { opacity: 0; transform: translateX(-8px); } }
+
+/* Estado central */
+.center { grid-row: 2; grid-column: 1 / -1; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; padding-bottom: 8px; }
+#status { font-size: 11px; letter-spacing: 0.4em; color: var(--cyan); opacity: 0.85; text-shadow: 0 0 10px var(--cyan-dim); text-align: center; }
+body[data-state="listening"] #status { color: #7dffb0; }
+body[data-state="thinking"] #status { color: #c9a0ff; }
+body[data-state="speaking"] #status { color: #ffb35c; }
+
+/* Entrada */
+footer { grid-column: 1 / -1; display: flex; justify-content: center; }
+#textForm { display: flex; align-items: center; gap: 10px; width: min(640px, 100%); border: 1px solid var(--cyan-dim); background: rgba(4, 12, 24, 0.7); backdrop-filter: blur(6px); padding: 6px 8px 6px 14px; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
+.prompt { color: var(--cyan); font-family: Consolas, monospace; }
+#textInput { flex: 1; background: none; border: 0; outline: 0; color: var(--text); font: 14px var(--font); padding: 8px 0; }
+#textInput::placeholder { color: rgba(207, 238, 255, 0.35); }
+button { font: 11px var(--font); letter-spacing: 0.25em; color: var(--cyan); background: rgba(95, 216, 255, 0.08); border: 1px solid var(--cyan-dim); padding: 9px 16px; cursor: pointer; transition: 0.15s; }
+button:hover { background: rgba(95, 216, 255, 0.22); box-shadow: 0 0 14px var(--cyan-dim); }
+button.primary { background: rgba(95, 216, 255, 0.25); }
+
+/* Esquinas */
+.corner { position: fixed; width: 26px; height: 26px; border: 2px solid var(--cyan-dim); pointer-events: none; }
+.tl { top: 10px; left: 10px; border-right: 0; border-bottom: 0; }
+.tr { top: 10px; right: 10px; border-left: 0; border-bottom: 0; }
+.bl { bottom: 10px; left: 10px; border-right: 0; border-top: 0; }
+.br { bottom: 10px; right: 10px; border-left: 0; border-top: 0; }
+
+/* Confirmación */
+#confirm { position: fixed; inset: 0; background: rgba(0, 0, 10, 0.6); backdrop-filter: blur(5px); display: grid; place-items: center; z-index: 10; }
+#confirm[hidden] { display: none; }
+#confirm .box { border: 1px solid var(--warn); background: rgba(14, 10, 4, 0.85); padding: 24px 28px; max-width: 460px; box-shadow: 0 0 40px rgba(255, 179, 92, 0.2); }
+#confirm h2 { font-size: 12px; letter-spacing: 0.35em; color: var(--warn); margin-bottom: 14px; font-weight: 400; }
+#confirm p { font-size: 15px; line-height: 1.5; margin-bottom: 20px; word-break: break-word; }
+#confirm .row { display: flex; gap: 12px; justify-content: flex-end; }
+#confirm button { color: var(--warn); border-color: rgba(255, 179, 92, 0.5); }
+
+@media (max-width: 900px) {
+  .hud { grid-template-columns: 1fr; padding: 14px; }
+  .meta { display: none; }
+  #log { grid-column: 1; max-height: 30vh; align-self: end; }
+  .center { grid-column: 1; grid-row: 2; align-items: flex-start; }
+}
+
+/* Medidor del micrófono (sirve para ajustar los umbrales de aplauso y voz) */
+#meter { display: inline-block; width: 70px; height: 5px; margin-left: 8px; background: rgba(95, 216, 255, 0.15); vertical-align: middle; overflow: hidden; }
+#meter b { display: block; height: 100%; width: 0; background: var(--cyan); box-shadow: 0 0 6px var(--cyan); }

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAKRO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-state="idle">
+  <canvas id="orb" aria-label="Pulsa para hablar"></canvas>
+
+  <div class="hud">
+    <header>
+      <div class="brand"><span class="dot"></span>L A K R O<small>ASISTENTE LOCAL · «LACRO»</small></div>
+      <div class="meta">
+        <div><b>MODELO</b> <span id="mModel">—</span></div>
+        <div><b>MODO</b> <span id="mMode">—</span></div>
+        <div><b>ENLACE</b> <span id="mLink">OFFLINE</span></div>
+        <div><b>ESCUCHA</b> <span id="mListen" title="Activar/desactivar escucha pasiva">…</span> <i id="meter" title="Nivel del micrófono"><b></b></i></div>
+      </div>
+      <div class="clock"><span id="clock">--:--:--</span><small id="date"></small></div>
+    </header>
+
+    <aside id="log" aria-live="polite"></aside>
+
+    <div class="center">
+      <p id="status">SISTEMA LISTO · PULSA EL NÚCLEO PARA HABLAR</p>
+    </div>
+
+    <footer>
+      <form id="textForm">
+        <span class="prompt">&gt;</span>
+        <input id="textInput" type="text" placeholder="Escribe una orden…" autocomplete="off">
+        <button type="submit">ENVIAR</button>
+      </form>
+    </footer>
+
+    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+  </div>
+
+  <div id="confirm" hidden>
+    <div class="box">
+      <h2>CONFIRMACIÓN REQUERIDA</h2>
+      <p id="confirmText"></p>
+      <div class="row">
+        <button id="confirmNo">CANCELAR</button>
+        <button id="confirmYes" class="primary">AUTORIZAR</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
